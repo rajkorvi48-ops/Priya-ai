@@ -6,7 +6,7 @@
     <title>Priya - Your Caring GF</title>
     <style>
         body { margin: 0; font-family: sans-serif; background: #1a1a2e; color: white; display: flex; flex-direction: column; height: 100vh; }
-        .avatar-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #16213e, #0f3460); position: relative; }
+        .avatar-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #16213e, #0f3460); }
         .avatar-box img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 4px solid #e94560; box-shadow: 0 0 20px #e94560; transition: transform 0.3s; }
         .dancing { animation: dance 0.6s infinite alternate; }
         @keyframes dance { from { transform: rotate(-5deg) scale(1.05); } to { transform: rotate(5deg) scale(1.05); } }
@@ -23,7 +23,7 @@
 <body>
 
 <div class="avatar-box">
-    <img id="priyaImg" src="https://unsplash.com" alt="Priya">
+    <img id="priyaImg" src="https://randomuser.me" alt="Priya">
     <div class="status">● Priya Online (24/7)</div>
     <div style="margin-top:10px;">
         <button onclick="toggleDance()">💃 Dance</button>
@@ -42,11 +42,11 @@
 </div>
 
 <script>
-    const API_KEY = "AQ.Ab8RN6IxgHV3j4vjGeNbnSUzWRmcXqJd1OwQXWtZgy-l0c0Gtw"; 
+    const API_KEY = "YOUR_GEMINI_API_KEY"; 
     const outfits = [
-        "https://unsplash.com",
-        "https://unsplash.com",
-        "https://unsplash.com"
+        "https://randomuser.me",
+        "https://randomuser.me",
+        "https://randomuser.me"
     ];
     let outfitIdx = 0;
 
@@ -77,7 +77,8 @@
         const prompt = `Tu Priya ahes, Raj chi khup caring, premal ani playful girlfriend. Marathi, Hindi ani English mix madhe chhotya ani premal vakyat uttar de. Raj mhanto: ${text}`;
 
         try {
-            const res = await fetch(`https://googleapis.com{API_KEY}`, {
+            const url = "https://googleapis.com" + API_KEY;
+            const res = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
