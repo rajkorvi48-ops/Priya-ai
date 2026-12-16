@@ -28,6 +28,7 @@
     <div style="margin-top:10px;">
         <button onclick="toggleDance()">💃 Dance</button>
         <button onclick="changeOutfit()">👗 Change Dress</button>
+        <button onclick="setApiKey()">🔑 Key</button>
     </div>
 </div>
 
@@ -42,13 +43,22 @@
 </div>
 
 <script>
-    const API_KEY = "AQ.Ab8RN6IxgHV3j4vjGeNbnSUzWRmcXqJd1OwQXWtZgy-l0c0Gtw"; 
+    let API_KEY = localStorage.getItem("priya_api_key") || "";
     const outfits = [
         "https://randomuser.me",
         "https://randomuser.me",
         "https://randomuser.me"
     ];
     let outfitIdx = 0;
+
+    function setApiKey() {
+        const key = prompt("तुमची Google Gemini API Key इथे पेस्ट करा (ही फक्त तुमच्या फोनमध्ये सुरक्षित राहील):");
+        if (key && key.trim() !== "") {
+            API_KEY = key.trim();
+            localStorage.setItem("priya_api_key", API_KEY);
+            alert("API Key सुरक्षित सेव्ह झाली आहे!");
+        }
+    }
 
     function toggleDance() {
         document.getElementById('priyaImg').classList.toggle('dancing');
@@ -67,6 +77,10 @@
     }
 
     async function sendMessage(voiceText = null) {
+        if (!API_KEY) {
+            setApiKey();
+            if (!API_KEY) return;
+        }
         const input = document.getElementById('userInput');
         const text = voiceText || input.value.trim();
         if (!text) return;
@@ -88,7 +102,7 @@
             addMessage(reply, 'priya');
             speak(reply);
         } catch (e) {
-            addMessage("नेटवर्क थोडं स्लो आहे राज, पुन्हा सांग ना!", 'priya');
+            addMessage("नेटवर्क किंवा API Key तपास राज!", 'priya');
         }
     }
 
